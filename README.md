@@ -16,7 +16,8 @@ Also with toggleable video support
 
 A new build is made automatically every time the code changes. The
 [release page](https://github.com/kenliu/wamptube/releases/tag/latest) also has a `.dmg`
-installer. Builds are for Apple Silicon Macs (M1 and later) only.
+installer. Builds are for Apple Silicon Macs (M1 and later) only. To see whether there is a newer
+build, pick **Check for updates…** in the main menu (the Winamp logo); it opens this page if so.
 
 1. Unzip the download and drag **wamptube** into your **Applications** folder.
 2. Install the two tools wamptube relies on (this needs [Homebrew](https://brew.sh)):

@@ -3,6 +3,7 @@ pub mod config;
 pub mod proxy;
 pub mod resolve;
 pub mod sonos;
+pub mod update;
 
 use std::sync::Arc;
 
@@ -203,6 +204,18 @@ async fn save_source(source: String) -> Result<bool, String> {
     config::add_source(&config_path()?, &canonical)
 }
 
+/// Compare this build with the `latest` GitHub release (one API request).
+#[tauri::command]
+async fn check_update() -> Result<update::UpdateInfo, String> {
+    update::check().await
+}
+
+/// Open the `latest` release page in the default browser.
+#[tauri::command]
+fn open_release_page() -> Result<(), String> {
+    update::open_release_page()
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -230,7 +243,9 @@ pub fn run() {
             sonos_play_video,
             sonos_control,
             sonos_status,
-            sonos_volume
+            sonos_volume,
+            check_update,
+            open_release_page
         ])
         .run(tauri::generate_context!())
         .expect("error while running wamptube");

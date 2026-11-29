@@ -48,6 +48,10 @@ jobs:
       # beforeBuildCommand in tauri.conf.json runs `deno task build` (tsc + vite).
       - name: Build app
         run: deno task tauri build
+        env:
+          # update.rs: "Check for updates…" compares this commit with the latest release
+          WAMPTUBE_COMMIT: ${{ github.sha }}
+          WAMPTUBE_REPO: ${{ github.repository }}
 
       - name: Collect artifacts (macOS)
         if: runner.os == 'macOS'

@@ -11,6 +11,7 @@ import { demoSource } from './fx';
 import { installThrobber } from './throbber';
 import { installNativeMenus } from './nativemenu';
 import { installOutputMenu } from './output';
+import { installUpdateMenuItem } from './updates';
 import {
   VIDEO_STACK_FLOOR,
   frameSize,
@@ -412,6 +413,7 @@ async function main() {
   const inTauri = '__TAURI_INTERNALS__' in window;
   if (inTauri) {
     installNativeMenus();
+    installUpdateMenuItem(notify);
     webamp.onClose(() => {
       getCurrentWindow().close().catch((e) => console.error('close failed', e));
     });
